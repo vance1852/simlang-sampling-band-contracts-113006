@@ -1,0 +1,3 @@
+source arm rate 12 band [0,5] phase 0;
+observe slow = downsample arm to 4 keep [0,1] delay <= 3;
+observe shift = downsample arm to 4 phase 1 keep [0,1] delay <= 3;

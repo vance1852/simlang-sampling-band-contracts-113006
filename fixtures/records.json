@@ -1,0 +1,66 @@
+{
+  "rates": {
+    "source": 12,
+    "slow": 4
+  },
+  "filter": {
+    "id": "anti",
+    "need": 4,
+    "delay": 2
+  },
+  "targets": {
+    "desk": {
+      "history": 4,
+      "delay": 3,
+      "sourceFilter": true,
+      "polyphase": true
+    }
+  },
+  "inputs": [
+    {
+      "frequency": 1
+    },
+    {
+      "frequency": 5
+    }
+  ],
+  "events": [
+    {
+      "device": "source",
+      "kind": "sample",
+      "epoch": 1,
+      "tick": 0
+    },
+    {
+      "device": "source",
+      "kind": "gap",
+      "epoch": 1,
+      "span": [
+        2,
+        3
+      ]
+    },
+    {
+      "device": "desk",
+      "kind": "shown",
+      "phase": 0,
+      "epoch": 1,
+      "tick": 4,
+      "inputSpan": [
+        0,
+        4
+      ]
+    },
+    {
+      "device": "desk",
+      "kind": "shown",
+      "phase": 1,
+      "epoch": 2,
+      "tick": 5,
+      "inputSpan": [
+        2,
+        6
+      ]
+    }
+  ]
+}
