@@ -5,8 +5,29 @@
   },
   "filter": {
     "id": "anti",
-    "need": 4,
-    "delay": 2
+    "taps": [
+      "1/(2*sqrt(3))",
+      "1/2",
+      "1/(2*sqrt(3))"
+    ],
+    "need": 3,
+    "delay": 2,
+    "verifiedDiscreteTones": [
+      1,
+      5
+    ],
+    "keepGain": {
+      "1": [
+        0.999,
+        1.001
+      ]
+    },
+    "rejectGain": {
+      "5": [
+        0,
+        0.001
+      ]
+    }
   },
   "targets": {
     "desk": {
@@ -47,7 +68,7 @@
       "epoch": 1,
       "tick": 4,
       "inputSpan": [
-        0,
+        1,
         4
       ]
     },
@@ -56,10 +77,29 @@
       "kind": "shown",
       "phase": 1,
       "epoch": 2,
-      "tick": 5,
+      "tick": 8,
       "inputSpan": [
-        2,
-        6
+        5,
+        8
+      ]
+    }
+  ],
+  "continuous": [
+    {
+      "epoch": 2,
+      "span": [
+        5,
+        12
+      ],
+      "mix": [
+        {
+          "tone": 1,
+          "amplitude": 1
+        },
+        {
+          "tone": 5,
+          "amplitude": 1
+        }
       ]
     }
   ]

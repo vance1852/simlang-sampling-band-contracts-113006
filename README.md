@@ -4,7 +4,7 @@ fixtures/program.txt 保存源声明或示例规程。fixtures/records.json 保�
 
 ## 交换约定
 
-band 用合成频率。filter 是已登记抑带能力，need 为输入历史样本数。源可执行完整滤波，desk 可执行分相同义滤波。最终迟延以源 tick 为单位。gap 表示不连续。
+band 用合成频率。filter 为登记的 FIR 实现。taps 按当前样本到最早样本排列，need 为所需连续样本数，表示等待窗的 delay 以源 tick 为单位。源可执行完整滤波，desk 可分相等价求值。gap 表示观测不连续。
 
 ## 读取资料
 
