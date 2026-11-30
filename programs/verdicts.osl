@@ -1,0 +1,21 @@
+# 对照例 1：频带本身足以推断不混叠（BAND_LIMITED_SAFE）。
+# 源 20Hz、信号能量只在 [0,2]，输出 5Hz：基带像之外没有任何内容会折进保真带，
+# 因此允许无滤波直接抽取，编译器不得强加滤波器。
+source thermo rate 20 band [0,2] phase 0;
+observe trend = downsample thermo to 5 phase 0 keep [0,2] delay <= 5;
+
+# 对照例 2：保真带超出输出奈奎斯特（UNREPRESENTABLE）。
+# 要在 6Hz 输出上保真 [0,4]，但输出奈奎斯特只有 3Hz，任何滤波都无法表示。
+source spin rate 24 band [0,10] phase 0;
+observe fastView = downsample spin to 6 phase 0 keep [0,4] delay <= 4;
+
+# 对照例 3：有混叠但可自动设计滤波器（FILTER_GUARANTEED，band 级证据）。
+# 源 24Hz、保真 [0,2]、输出 6Hz，第一个混叠区从 4Hz 起，过渡带有空间。
+# Hamming 窗设计需约 65 抽头，对应有证延迟约 64 源 tick，预算须留够。
+source vib rate 24 band [0,10] phase 0;
+target panel history 80 delay 80 sourceFilter polyphase;
+observe vibSlow = downsample vib to 6 phase 0 keep [0,2] target panel delay <= 80;
+
+# 对照例 4：时延预算装不下任何合格滤波器（UNREPRESENTABLE）。
+source tight rate 24 band [0,10] phase 0;
+observe tightSlow = downsample tight to 6 phase 0 keep [0,2] delay <= 2;

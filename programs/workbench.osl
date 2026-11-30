@@ -1,0 +1,16 @@
+# 合成机械台架观察规程（OSL）
+# 内部 12Hz 匀速采样；展示端 desk 降到 4Hz。1Hz 是真实慢摆，5Hz 是快速颤动，
+# 二者在 4Hz 输出率下折叠到同一基带频率，必须靠 anti 滤波器区分。
+
+source arm rate 12 band [0,5] phase 0;
+
+filter anti taps [1/(2*sqrt(3)), 1/2, 1/(2*sqrt(3))] need 3 delay 2;
+
+target desk history 4 delay 3 sourceFilter polyphase;
+
+# 两个受控观察共享 anti，但源相位不同：复用键包含相位，值不能互相借用。
+observe slow  = downsample arm to 4 phase 0 keep [0,1] filter anti target desk delay <= 3;
+observe shift = downsample arm to 4 phase 1 keep [0,1] filter anti target desk delay <= 3;
+
+# 告警必须在固定时间内显示；deadline 以输出 tick 计。
+alert sway = on slow band [0,1] window 2 threshold 1.2 deadline 2;

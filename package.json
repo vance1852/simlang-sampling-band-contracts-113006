@@ -1,0 +1,16 @@
+{
+  "name": "observation-signal-language",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "观察信号语言（OSL）：采样频带声明、抗混叠编译与本地回放",
+  "scripts": {
+    "test": "node --test",
+    "compile": "node src/cli.mjs compile",
+    "replay": "node src/cli.mjs replay",
+    "demo": "node src/cli.mjs demo"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
